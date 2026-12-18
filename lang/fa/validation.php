@@ -1,0 +1,51 @@
+<?php
+
+return [
+    'accepted' => 'فیلد :attribute باید پذیرفته شود.',
+    'boolean' => 'فیلد :attribute فقط می‌تواند صحیح یا غلط باشد.',
+    'confirmed' => 'تکرار :attribute با مقدار اصلی مطابقت ندارد.',
+    'email' => 'فیلد :attribute باید یک نشانی ایمیل معتبر باشد.',
+    'file' => 'فیلد :attribute باید یک فایل معتبر باشد.',
+    'integer' => 'فیلد :attribute باید یک عدد صحیح باشد.',
+    'json' => 'فیلد :attribute باید یک رشته JSON معتبر باشد.',
+    'max' => [
+        'array' => 'فیلد :attribute نباید بیشتر از :max مورد داشته باشد.',
+        'file' => 'حجم فایل :attribute نباید بیشتر از :max کیلوبایت باشد.',
+        'numeric' => 'فیلد :attribute نباید بزرگ‌تر از :max باشد.',
+        'string' => 'فیلد :attribute نباید بیشتر از :max کاراکتر باشد.',
+    ],
+    'mimes' => 'فیلد :attribute باید فایلی با پسوند :values باشد.',
+    'min' => [
+        'array' => 'فیلد :attribute باید حداقل :min مورد داشته باشد.',
+        'file' => 'حجم فایل :attribute باید حداقل :min کیلوبایت باشد.',
+        'numeric' => 'فیلد :attribute باید حداقل :min باشد.',
+        'string' => 'فیلد :attribute باید حداقل :min کاراکتر باشد.',
+    ],
+    'numeric' => 'فیلد :attribute باید یک عدد باشد.',
+    'required' => 'تکمیل فیلد :attribute الزامی است.',
+    'size' => [
+        'array' => 'فیلد :attribute باید دقیقاً :size مورد داشته باشد.',
+        'file' => 'حجم فایل :attribute باید :size کیلوبایت باشد.',
+        'numeric' => 'فیلد :attribute باید برابر با :size باشد.',
+        'string' => 'فیلد :attribute باید دقیقاً :size کاراکتر باشد.',
+    ],
+    'string' => 'فیلد :attribute باید یک متن باشد.',
+    'unique' => 'این :attribute قبلاً ثبت شده است.',
+    'uploaded' => 'بارگذاری :attribute با خطا مواجه شد.',
+
+    'attributes' => [
+        'username' => 'نام کاربری',
+        'password' => 'رمز عبور',
+        'password_confirmation' => 'تکرار رمز عبور',
+        'name' => 'نام و نام خانوادگی',
+        'first_name' => 'نام',
+        'last_name' => 'نام خانوادگی',
+        'age' => 'سن',
+        'national_code' => 'کد ملی',
+        'email' => 'ایمیل',
+        'question_count' => 'تعداد سوالات هر آزمون',
+        'passing_percentage' => 'حداقل درصد نمره قبولی',
+        'max_link_uses' => 'حداکثر دفعات مجاز استفاده از لینک',
+        'questions_file' => 'فایل سوالات',
+    ],
+];

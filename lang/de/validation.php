@@ -1,0 +1,51 @@
+<?php
+
+return [
+    'accepted' => 'Das Feld :attribute muss akzeptiert werden.',
+    'boolean' => 'Das Feld :attribute muss wahr oder falsch sein.',
+    'confirmed' => 'Die Bestätigung für :attribute stimmt nicht überein.',
+    'email' => 'Das Feld :attribute muss eine gültige E-Mail-Adresse sein.',
+    'file' => 'Das Feld :attribute muss eine Datei sein.',
+    'integer' => 'Das Feld :attribute muss eine ganze Zahl sein.',
+    'json' => 'Das Feld :attribute muss ein gültiger JSON-String sein.',
+    'max' => [
+        'array' => 'Das Feld :attribute darf nicht mehr als :max Elemente enthalten.',
+        'file' => 'Das Feld :attribute darf nicht größer als :max Kilobyte sein.',
+        'numeric' => 'Das Feld :attribute darf nicht größer als :max sein.',
+        'string' => 'Das Feld :attribute darf nicht länger als :max Zeichen sein.',
+    ],
+    'mimes' => 'Das Feld :attribute muss eine Datei vom Typ :values sein.',
+    'min' => [
+        'array' => 'Das Feld :attribute muss mindestens :min Elemente enthalten.',
+        'file' => 'Das Feld :attribute muss mindestens :min Kilobyte groß sein.',
+        'numeric' => 'Das Feld :attribute muss mindestens :min sein.',
+        'string' => 'Das Feld :attribute muss mindestens :min Zeichen lang sein.',
+    ],
+    'numeric' => 'Das Feld :attribute muss eine Zahl sein.',
+    'required' => 'Das Feld :attribute ist erforderlich.',
+    'size' => [
+        'array' => 'Das Feld :attribute muss genau :size Elemente enthalten.',
+        'file' => 'Das Feld :attribute muss :size Kilobyte groß sein.',
+        'numeric' => 'Das Feld :attribute muss :size sein.',
+        'string' => 'Das Feld :attribute muss genau :size Zeichen lang sein.',
+    ],
+    'string' => 'Das Feld :attribute muss eine Zeichenkette sein.',
+    'unique' => ':attribute ist bereits vergeben.',
+    'uploaded' => 'Das Hochladen von :attribute ist fehlgeschlagen.',
+
+    'attributes' => [
+        'username' => 'Benutzername',
+        'password' => 'Passwort',
+        'password_confirmation' => 'Passwortbestätigung',
+        'name' => 'Vollständiger Name',
+        'first_name' => 'Vorname',
+        'last_name' => 'Nachname',
+        'age' => 'Alter',
+        'national_code' => 'Nationale ID',
+        'email' => 'E-Mail',
+        'question_count' => 'Fragen pro Prüfung',
+        'passing_percentage' => 'Mindestpunktzahl zum Bestehen',
+        'max_link_uses' => 'Maximal erlaubte Link-Nutzungen',
+        'questions_file' => 'Fragendatei',
+    ],
+];

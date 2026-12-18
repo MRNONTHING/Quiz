@@ -1,58 +1,186 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# 🎓 Employee Electronic Quiz System
+### سامانه جامع آزمون الکترونیکی کارمندان
 
-## About Laravel
+[![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net)
+[![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+[![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)](https://nginx.org)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**[English Documentation](#-english) • [مستندات فارسی](#-فارسی)**
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+</div>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+<a name="english"></a>
+## 🇬🇧 English
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+A modern, role-based, multilingual online examination platform built with **Laravel**. Designed for streamlined employee assessments with unique access tokens, automated question bank management, an optional tutorial video step, and real-time exam timing.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### ✨ Key Features
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- **4-Step Candidate Quiz Flow**
+  1. **Identity Verification:** Validates candidate details (`first_name`, `last_name`, `national_code`, `age`, `email`) against registered records.
+  2. **Tutorial Video (Optional):** Displays an instructional video step before the timer and link usage count begin.
+  3. **Timed Exam Session:** Randomized questions pulled from the active question bank with a live countdown timer.
+  4. **Instant Result:** Automatic grading and score calculation based on the configured passing percentage.
+- **Role-Based Access Control (Isolated Panels)**
+  - **Super Admin (`/super`):** Global dashboard, admin account management, exam settings, and question bank uploads.
+  - **Education Admin (`/admin`):** Manage employees, generate unique quiz links, configure exam settings, and upload question banks.
+- **Smart Question Bank Management (`questions.json`)**
+  - Upload a JSON question file directly from either admin panel.
+  - Automatically validates the JSON structure, indexes entries cleanly, stores the file at `storage/app/questions.json`, and **auto-counts questions** into the `question_count` setting.
+- **Multilingual & Modern UI**
+  - Supports **Persian (FA)**, **English (EN)**, and **German (DE)** with dynamic RTL/LTR switching.
+  - Responsive Tailwind CSS interface with built-in dark mode.
 
-## Agentic Development
+### ⚙️ Configurable Exam Settings
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Key | Description |
+| :--- | :--- |
+| `question_count` | Number of questions per exam (auto-synced on JSON upload) |
+| `passing_percentage` | Minimum score percentage required to pass |
+| `max_link_uses` | Maximum allowed exam attempts per unique employee link |
+| `quiz_timer` | Exam duration in minutes |
+| `tutorial_video_url` | Optional tutorial video URL shown before starting the exam |
 
-```bash
-composer require laravel/boost --dev
+### 🗂️ Project Routes Overview
 
-php artisan boost:install
+```text
+/quiz/{token}             # Step 1: Candidate verification form
+/quiz/{token}/verify      # Verify identity & proceed
+/quiz/{token}/start       # Start timed exam session
+/quiz/{token}/submit      # Submit answers & view result
+
+/admin/*                  # Isolated Education Admin panel
+/super/*                  # Isolated Super Admin panel
+/lang/{locale}            # Language switcher (fa | en | de)
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 🚀 Local Development Setup
 
-## Contributing
+```bash
+# 1. Clone the repository
+git clone [https://github.com/MRNONTHING/](https://github.com/MRNONTHING/)<your-repo-name>.git
+cd <your-repo-name>
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# 2. Install PHP & Frontend dependencies
+composer install
+npm install && npm run build
 
-## Code of Conduct
+# 3. Environment setup
+cp .env.example .env
+php artisan key:generate
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# 4. Run migrations
+php artisan migrate
 
-## Security Vulnerabilities
+# 5. Start the development server
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### ☁️ Production Deployment (AWS EC2 Ubuntu + Nginx)
 
-## License
+```bash
+# Install dependencies (production)
+composer install --no-dev --optimize-autoloader
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Configure .env (APP_ENV=production, APP_DEBUG=false, MySQL credentials)
+php artisan key:generate
+php artisan migrate --force
+
+# Set proper storage permissions
+sudo chown -R www-data:www-data storage bootstrap/cache
+sudo chmod -R 775 storage bootstrap/cache
+
+# Optimize caches
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+Enable HTTPS using **Certbot** after pointing your domain's `A` records to the server's Elastic IP:
+
+```bash
+sudo certbot --nginx -d yourdomain.com -d [www.yourdomain.com](https://www.yourdomain.com)
+```
+
+### 🔒 Security Notes
+
+- Never commit `.env`, `vendor/`, or `node_modules/`.
+- Always set `APP_DEBUG=false` in production.
+- Ensure `storage/app` is writable by the web server (`www-data`) for question bank uploads.
+
+---
+
+<div dir="rtl">
+
+<a name="persian"></a>
+## 🇮🇷 فارسی
+
+سامانه جامع و مدرن آزمون الکترونیکی کارمندان، توسعه‌یافته با **Laravel**. این سیستم برای برگزاری امن و منظم آزمون‌های سازمانی با لینک اختصاصی، شمارش خودکار بانک سوالات، مرحله اختیاری ویدیو آموزشی و تایمر زنده طراحی شده است.
+
+### ✨ ویژگی‌های کلیدی
+
+- **فرآیند ۴ مرحله‌ای آزمون**
+  1. **احراز هویت:** تطبیق مشخصات داوطلب (نام، نام خانوادگی، کد ملی، سن و ایمیل) با اطلاعات ثبت‌شده.
+  2. **ویدیو آموزشی (اختیاری):** نمایش صفحه آموزش پیش از شروع تایمر و کسر از سقف استفاده لینک.
+  3. **جلسه آزمون:** نمایش سوالات همراه با شمارنده معکوس زمان آزمون.
+  4. **کارنامه:** تصحیح خودکار و نمایش نتیجه بر اساس حد نصاب قبولی.
+- **پنل‌های مدیریتی مجزا**
+  - **سوپرادمین (`/super`):** داشبورد کلان، مدیریت ادمین‌ها، تنظیمات آزمون و بارگذاری بانک سوالات.
+  - **ادمین آموزش (`/admin`):** مدیریت کارمندان، تولید لینک اختصاصی، تنظیمات آزمون و آپلود فایل سوالات.
+- **مدیریت هوشمند بانک سوالات (`questions.json`)**
+  - بارگذاری مستقیم فایل JSON از پنل ادمین یا سوپرادمین.
+  - اعتبارسنجی ساختار فایل، ذخیره‌سازی در `storage/app/questions.json` و **تشخیص و ثبت خودکار تعداد سوالات** در تنظیمات (`question_count`).
+- **پشتیبانی چندزبانه و رابط کاربری مدرن**
+  - پشتیبانی از سه زبان **فارسی**، **انگلیسی** و **آلمانی** با تغییر خودکار چیدمان راست‌به‌چپ (RTL) و چپ‌به‌راست (LTR).
+  - طراحی واکنش‌گرا با Tailwind CSS و پشتیبانی از حالت تاریک (Dark Mode).
+
+### ⚙️ تنظیمات قابل پیکربندی آزمون
+
+| کلید تنظیمات | توضیحات |
+| :--- | :--- |
+| `question_count` | تعداد سوالات هر آزمون (همگام‌سازی خودکار هنگام آپلود JSON) |
+| `passing_percentage` | حداقل درصد نمره لازم برای قبولی |
+| `max_link_uses` | حداکثر دفعات مجاز استفاده از لینک اختصاصی هر کارمند |
+| `quiz_timer` | مدت زمان آزمون (به دقیقه) |
+| `tutorial_video_url` | لینک ویدیو آموزشی اختیاری پیش از شروع آزمون |
+
+### 🚀 راه‌اندازی سریع (محیط توسعه)
+
+</div>
+
+```bash
+git clone [https://github.com/MRNONTHING/](https://github.com/MRNONTHING/)<your-repo-name>.git
+cd <your-repo-name>
+
+composer install
+npm install && npm run build
+
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan serve
+```
+
+<div dir="rtl">
+
+### ☁️ نکات مهم استقرار روی سرور (AWS EC2 Ubuntu)
+
+- مقدار `APP_ENV=production` و `APP_DEBUG=false` را در فایل `.env` سرور تنظیم کنید.
+- مطمئن شوید پوشه‌های `storage` و `bootstrap/cache` دسترسی نوشتن برای کاربر `www-data` دارند تا آپلود `questions.json` بدون خطا انجام شود.
+- پس از اتصال رکورد `A` دامنه به سرور، با دستور `certbot --nginx` گواهی SSL رایگان (HTTPS) را فعال کنید.
+
+</div>
+
+---
+
+<div align="center">
+
+Built with ❤️ using **Laravel**
+
+</div>
